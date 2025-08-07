@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cek Status RFID Anda</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 50px;
+        background-color: #f4f4f4;
+      }
+      #box {
+        background-color: white;
+        width: 300px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 16px;
+      }
+      button {
+        padding: 10px 20px;
+        background-color: #0077cc;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      #result {
+        margin-top: 20px;
+        font-weight: bold;
+        color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box">
+      <h2>Cek Status RFID Anda</h2>
+      <input type="text" id="rfidInput" placeholder="Masukkan ID Anda">
+      <button onclick="checkStatus()">Cek Status</button>
+      <p id="result"></p>
+    </div>
+
+    <script>
+      function checkStatus() {
+        const id = document.getElementById("rfidInput").value.trim();
+        if (id === "") {
+          document.getElementById("result").innerText = "ID tidak boleh kosong.";
+          return;
+        }
+        fetch("https://script.google.com/macros/s/AKfycbwSoDKeWDHtzKze6atP37abxH6DaK1BHP9ZF4wOOhYAH1plwFNAnofJm5GIAMobeTd4wg/exec?id=" + id)
+          .then(res => res.text())
+          .then(data => {
+            document.getElementById("result").innerText = data;
+          })
+          .catch(err => {
+            document.getElementById("result").innerText = "Gagal menghubungkan ke server.";
+          });
+      }
+    </script>
+  </body>
+</html>
